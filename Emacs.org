@@ -840,7 +840,7 @@ To change what every new project gets, edit a block. To add a file, add a block.
 #+begin_src nix :tangle ./etc/templates/cpp/flake.nix
   {
     description = "C++23 Dev Environment";
-    inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     outputs = { self, nixpkgs }: {
       devShells.x86_64-linux.default = let
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
