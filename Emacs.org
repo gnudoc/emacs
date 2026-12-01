@@ -1095,7 +1095,7 @@ TODO: We NEED to configure detached.el for long-running commands. Can it play wi
                    ((member target '("root-thror" "rt")) "/ssh:thror|sudo:thror:/root")
 
                    ;; Girion (TrueNAS) - Admin/Docker Management
-                   ((member target '("girion" "g")) "/ssh:truenas_admin@ssh-nas-tunnel:/mnt/main-pool")
+                   ((member target '("girion" "g")) "/ssh:truenas_admin@girion:/mnt/main-pool")
                    
                    ;; Fallback: acts like normal cd
                    (t target))))
@@ -1103,8 +1103,8 @@ TODO: We NEED to configure detached.el for long-running commands. Can it play wi
         (eshell/echo (format "Warped to %s" path))))
     (defun eshell/proxsh ()
       "Open the SOCKS proxy tunnel asynchronously (to not block the eshell buffer)"
-      (start-process "proxy-tunnel" "*proxy-tunnel*" "ssh" "-N" "-D" "1080" "my-proxy-tunnel")
-      (eshell/echo "my-proxy-tunnel (defined in nix config) opened in background"))
+      (start-process "proxy-tunnel" "*proxy-tunnel*" "ssh" "-N" "-D" "1080" "girion")
+      (eshell/echo "proxy tunnel (ssh -D) opened in a background buffer. Can be used by eg web browsers."))
     :defer t)
   (use-package em-prompt
     :preface
