@@ -692,9 +692,19 @@ Its keys are under =C-c r=. =C-c l= is taken, globally, by =org-store-link=.
                (derived-mode-p nij/eglot-format-on-save-modes))
           (add-hook 'before-save-hook #'eglot-format-buffer nil t)
         (remove-hook 'before-save-hook #'eglot-format-buffer t)))
+    (defun nij/eglot-mhtml-flymake ()
+      "Keep HTML Tidy running alongside Eglot in `mhtml-ts-mode' buffers."
+      (when (and (eglot-managed-p)
+                 (derived-mode-p 'mhtml-ts-mode))
+        (add-hook 'flymake-diagnostic-functions #'mhtml-ts-mode-flymake-mhtml nil t)
+        ;; Eglot activates Flymake before running `eglot-managed-mode-hook', so
+        ;; re-trigger once to get Tidy diagnostics without waiting for an edit.
+        (when (bound-and-true-p flymake-mode)
+          (flymake-start))))
     :hook
-    ((c-ts-base-mode nix-mode) . eglot-ensure)   ; lisps don't want LSPs
+    ((c-ts-base-mode nix-mode mhtml-ts-mode css-ts-mode js-ts-mode) . eglot-ensure) ; lisps don't want LSPs
     (eglot-managed-mode . nij/eglot-format-on-save)
+    (eglot-managed-mode . nij/eglot-mhtml-flymake)
     :bind (:map eglot-mode-map
                 ("C-c r a" . eglot-code-actions)
                 ("C-c r r" . eglot-rename)
@@ -702,9 +712,16 @@ Its keys are under =C-c r=. =C-c l= is taken, globally, by =org-store-link=.
                 ("C-c r o" . eglot-code-action-organize-imports))
     :config
     (which-key-add-keymap-based-replacements eglot-mode-map "C-c r" "Refactor etc")
+    ;; mhtml-ts-mode declares js-mode and css-mode as extra parents, which appear
+    ;; earlier in `eglot-server-programs' than html-mode. Prepend an explicit entry
+    ;; and override the language-id (otherwise Eglot sends "mhtml").
+    (add-to-list 'eglot-server-programs
+                 '((mhtml-ts-mode :language-id "html")
+                   . ("vscode-html-language-server" "--stdio")))
     ;; A plain (buffer-local) variable, not a user option, hence `setq-default'
     (setq-default eglot-workspace-configuration
                   '(:nixd (:formatting (:command ["nixfmt"])))))
+
 #+end_src
 **** C, C++, cmake, clang
 C, C++ and cmake settings - using the newer treesitter modes for syntax, and gdb-mi for debugging.
