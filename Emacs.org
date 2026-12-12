@@ -610,7 +610,8 @@ The =cmake= and =json= entries tell Org which major mode to use for the template
      'org-babel-load-languages
      '((emacs-lisp . t)
        (nix . t)
-       (shell . t)))
+       (shell . t)
+       (js . t)))
     (dolist (lang '(("conf-unix" . conf-unix)
                     ("cmake" . cmake-ts)
                     ("json" . js-json)))
