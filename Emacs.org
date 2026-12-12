@@ -668,7 +668,10 @@ More [[https://orgmode.org/manual/Structure-Templates.html][here]].
 ** Dev Stuff
 *** Languages and eglot
 Back to basics - C++, Nix and Emacs Lisp for now. Each language section below holds its own modes and tools; the eglot block lists which modes get a language server.
-Language servers: =nixd= is in home.packages (=emacs.nix=). =clangd= comes from each C++ project's flake, through envrc. A language gets its line in the eglot hook when its server is installed, and not before: a hook without a server is an error every time a file opens.
+Language servers:
+ * =nixd= is in home.packages (=emacs.nix=).
+ * =clangd= comes from each C++ project's flake, through envrc. A language gets its line in the eglot hook when its server is installed, and not before: a hook without a server is an error every time a file opens.
+ * =html=, =css= and =js= are covered by  vscode-langservers-extracted, typescript-language-server, html-tidy
 **** Tree-sitter Language Grammars
 We no longer use [[https://github.com/renzmann/treesit-auto][treesit-auto]] - in emacs 31+, =treesit-enabled-modes= exists and does the job.
 #+begin_src emacs-lisp
@@ -722,7 +725,6 @@ Its keys are under =C-c r=. =C-c l= is taken, globally, by =org-store-link=.
     ;; A plain (buffer-local) variable, not a user option, hence `setq-default'
     (setq-default eglot-workspace-configuration
                   '(:nixd (:formatting (:command ["nixfmt"])))))
-
 #+end_src
 **** C, C++, cmake, clang
 C, C++ and cmake settings - using the newer treesitter modes for syntax, and gdb-mi for debugging.
