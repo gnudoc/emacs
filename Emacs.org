@@ -892,6 +892,23 @@ Major mode for nix files
   (use-package nix-mode
     :mode "\\.nix\\'")
 #+end_src
+**** HTML, CSS, JavaScript
+#+begin_src emacs-lisp
+  (use-package simple-httpd ; M-x httpd-serve-directory for a simple web server
+    :defer t
+    :custom
+    (httpd-host 'local)) ; for loopback interface only
+
+  (use-package browse-url ; C-c C-v to save the current file and do httpd-serve-directory
+    :defer t
+    :custom
+    (browse-url-save-file t)
+    :config
+    (add-to-list 'browse-url-filename-alist
+                 (cons (concat "\\`" (regexp-quote (expand-file-name "~/Projects/web-tech-mdn/")))
+                       "http://localhost:8080")))
+
+#+end_src
 *** Completion (Corfu)
 A lightweight, fast, and modern completion UI
 =cape= provides extra completion at point functions
